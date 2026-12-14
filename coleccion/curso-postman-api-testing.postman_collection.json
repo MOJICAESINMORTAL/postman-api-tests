@@ -194,7 +194,8 @@
                   "    pm.expect(json.booking.firstname).to.eql(pm.variables.get(\"firstname\"));",
                   "    pm.expect(json.booking.totalprice).to.eql(150);",
                   "});",
-                  "pm.collectionVariables.set(\"bookingId\", json.bookingid);"
+                  "pm.collectionVariables.set(\"bookingId\", json.bookingid);",
+                  "pm.collectionVariables.set(\"nombreReserva\", json.booking.firstname);"
                 ]
               }
             }
@@ -260,6 +261,9 @@
                   "pm.test(\"El check-out es después del check-in\", function () {",
                   "    const b = pm.response.json().bookingdates;",
                   "    pm.expect(new Date(b.checkout) > new Date(b.checkin)).to.be.true;",
+                  "});",
+                  "pm.test(\"El precio total es positivo\", function () {",
+                  "    pm.expect(pm.response.json().totalprice).to.be.above(0);",
                   "});"
                 ]
               }
@@ -281,6 +285,55 @@
               "path": [
                 "booking",
                 "{{bookingId}}"
+              ]
+            }
+          },
+          "description": ""
+        },
+        {
+          "name": "Buscar reserva por nombre",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"La búsqueda incluye la reserva creada\", function () {",
+                  "    const ids = pm.response.json().map(function (r) { return r.bookingid; });",
+                  "    pm.expect(ids).to.include(Number(pm.collectionVariables.get(\"bookingId\")));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/booking?firstname={{nombreReserva}}&lastname=Prueba",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ],
+              "query": [
+                {
+                  "key": "firstname",
+                  "value": "{{nombreReserva}}"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Prueba"
+                }
               ]
             }
           },
@@ -674,6 +727,10 @@
     },
     {
       "key": "csvBookingId",
+      "value": ""
+    },
+    {
+      "key": "nombreReserva",
       "value": ""
     }
   ]

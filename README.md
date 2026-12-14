@@ -14,7 +14,9 @@ Suite de pruebas automatizadas para la API [Restful Booker](https://restful-book
 | Autenticación | Token válido; credenciales incorrectas no reciben token |
 | Reservas | Crear, leer (con validación de esquema JSON), actualizar con PUT y PATCH, borrar y confirmar que ya no existe |
 | Seguridad básica | Actualizar sin token devuelve 403 |
-| Datos | Crear reservas desde un archivo CSV y borrarlas al terminar |
+| Búsqueda | Buscar reservas por nombre y encontrar la reserva creada |
+| Reglas de negocio | El precio total de una reserva es positivo |
+| Datos | Crear reservas desde un archivo CSV en cada build (3 filas) y borrarlas al terminar |
 
 ## Cómo correrlo en tu computadora
 

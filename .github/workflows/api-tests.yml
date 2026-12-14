@@ -52,6 +52,16 @@ jobs:
             --reporter-junit-export reportes/junit.xml \
             --reporter-html-export reportes/reporte.html
 
+      - name: Correr la carpeta de datos con el CSV
+        env:
+          BOOKER_PASSWORD: ${{ secrets.BOOKER_PASSWORD }}
+        run: |
+          postman collection run coleccion/curso-postman-api-testing.postman_collection.json \
+            --environment coleccion/restful-booker-ci.postman_environment.json \
+            --env-var "password=$BOOKER_PASSWORD" \
+            -i "04 Datos desde CSV (opcional)" -d datos/reservas.csv \
+            --reporters cli,junit --reporter-junit-export reportes/junit-csv.xml
+
       - name: Guardar los reportes
         if: always()
         uses: actions/upload-artifact@v4
