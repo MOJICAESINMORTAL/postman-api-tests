@@ -1,0 +1,4 @@
+firstname,lastname,totalprice,depositpaid,checkin,checkout
+Maria,Gomez,120,true,2027-03-01,2027-03-04
+Carlos,Ruiz,80,false,2027-03-10,2027-03-11
+Lucia,Perez,300,true,2027-04-02,2027-04-09
